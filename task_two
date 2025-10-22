@@ -1,0 +1,65 @@
+#include <stdio.h>
+
+float celsius_to_fahrenheit(float celsius) {
+    return (celsius*(9.0/5.0) + 32.0);
+}
+
+float fahrenheit_to_celsius(float fahrenheit) {
+    return (fahrenheit-32.0)*(5.0/9.0);
+}
+
+float celsius_to_kelvin(float celsius) {
+    return (celsius + 273.15);
+}
+
+float kelvin_to_celsius(float celsius) {
+    return (celsius - 273.15);
+} 
+
+int main() {
+    float temp, convtd_temp;
+    char unit, convtd_unit;
+    printf("Enter the temperature value: ");
+    scanf("%f", &temp);
+    printf("Enter the original scale (C, F, or K): ");
+    scanf("%c", &unit);
+    printf("Enter the scale to convert to (C, F, or K): ");
+    scanf("%c", &convtd_unit);
+
+    //Convert temp to celcius for an accurate weather advisory
+    if (unit == "F") {
+        temp = fahrenheit_to_celsius(temp);
+    } else if (unit == "K") {
+        temp = kelvin_to_celsius(temp);
+    }
+
+    if (convtd_unit == "F") {
+        convtd_temp = celsius_to_fahrenheit(temp);
+        printf("Converted temperature: %.2fºF\n", convtd_temp);
+    } else if (convtd_unit == "K") {
+        convtd_temp = celsius_to_kelvin(temp);
+        printf("Converted temperature: %.2fºK\n", convtd_temp);
+    } else {
+        printf("Converted temperature: %.2fºC\n", temp);
+    }
+
+    if (temp < 0) {
+        printf("Temperature category: Freezing\nWeather advisory: Stay inside with hot chocolate.");
+    } else if (temp <= 10) {
+        printf("Temperature category: Cold\nWeather advisory: Wear a jacket.");
+    } else if (temp <= 25) {
+        printf("Temperatire category: Comfortable\nWeather advisory: Beautiful day.");
+    } else if (temp <= 35) {
+        printf("Temperatire category: Hot\nWeather advisory: Shorts, tshirt, and water.");
+    } else if (temp > 35) {
+        printf("Temperatire category: Extreme Heat\nWeather advisory: Stay indoors with fans on.");
+    }
+
+
+
+
+
+
+
+    return 0;
+}
